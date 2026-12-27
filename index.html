@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f2">
+    <meta name="description" content="Esplora i luoghi imperdibili di Roma con una mappa interattiva.">
+    <title>Roma da scoprire — Mappa interattiva</title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://tile.openstreetmap.org">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Esplora i luoghi">
+        <header class="brand">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>ROMA <span class="brand-light">DA SCOPRIRE</span></span>
+        </header>
+
+        <section class="intro">
+          <p class="eyebrow">LA CITTÀ ETERNA, A MODO TUO</p>
+          <h1>Ogni strada<br>ha una storia.</h1>
+          <p class="intro-copy">Trova il tuo prossimo posto del cuore. Esplora la mappa o lasciati ispirare.</p>
+        </section>
+
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <span class="visually-hidden">Cerca un luogo</span>
+          <input id="search" type="search" placeholder="Cerca un luogo..." autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+
+        <section class="filters" aria-label="Filtra per categoria">
+          <div class="section-heading">
+            <h2>Esplora</h2>
+            <button class="clear-button" id="clear-filters" type="button">Azzera</button>
+          </div>
+          <div class="filter-list" id="filters"></div>
+        </section>
+
+        <section class="places-section">
+          <div class="section-heading">
+            <h2>Luoghi da non perdere</h2>
+            <span class="place-count" id="place-count" aria-live="polite"></span>
+          </div>
+          <div class="place-list" id="place-list"></div>
+          <p class="empty-state" id="empty-state" hidden>Nessun luogo trovato. Prova a cambiare ricerca o filtri.</p>
+        </section>
+
+        <footer class="sidebar-footer">
+          <span>FATTO CON <span aria-label="amore">♥</span> A ROMA</span>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Dati mappa © OpenStreetMap</a>
+        </footer>
+      </aside>
+
+      <section class="map-panel" aria-label="Mappa interattiva di Roma">
+        <div class="map-topbar">
+          <div class="map-location"><span class="location-dot"></span> Roma, Italia</div>
+          <button class="locate-button" id="locate-me" type="button">
+            <span aria-hidden="true">◎</span> <span>Vicino a me</span>
+          </button>
+        </div>
+        <div id="map" role="application" aria-label="Mappa dei luoghi da visitare a Roma"></div>
+        <div class="map-note"><span aria-hidden="true">✦</span> La tua prossima storia ti aspetta dietro l'angolo.</div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
