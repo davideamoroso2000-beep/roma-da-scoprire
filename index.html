@@ -3,71 +3,55 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f7f2">
-    <meta name="description" content="Esplora i luoghi imperdibili di Roma con una mappa interattiva.">
-    <title>Roma da scoprire — Mappa interattiva</title>
+    <meta name="theme-color" content="#e9ecea">
+    <meta name="description" content="Itinerario interattivo a Roma dal 1 al 3 gennaio 2027, con tappe e orari giornalieri.">
+    <title>Roma, 1–3 gennaio — Itinerario interattivo</title>
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="preconnect" href="https://tile.openstreetmap.org">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="itinerary.css">
   </head>
   <body>
     <main class="app-shell">
-      <aside class="sidebar" aria-label="Esplora i luoghi">
+      <aside class="sidebar" aria-label="Programma del viaggio">
         <header class="brand">
           <span class="brand-mark" aria-hidden="true">R</span>
-          <span>ROMA <span class="brand-light">DA SCOPRIRE</span></span>
+          <span>ROMA <span class="brand-light">1–3 GENNAIO 2027</span></span>
         </header>
 
         <section class="intro">
-          <p class="eyebrow">LA CITTÀ ETERNA, A MODO TUO</p>
-          <h1>Ogni strada<br>ha una storia.</h1>
-          <p class="intro-copy">Trova il tuo prossimo posto del cuore. Esplora la mappa o lasciati ispirare.</p>
+          <p class="eyebrow">IL TUO VIAGGIO, TAPPA PER TAPPA</p>
+          <h1>Roma,<br>1–3 gennaio.</h1>
+          <p class="intro-copy">Scegli un giorno per vedere il programma sulla mappa. Si parte ogni giorno da Via Sardegna 29.</p>
         </section>
 
-        <label class="search-box">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <span class="visually-hidden">Cerca un luogo</span>
-          <input id="search" type="search" placeholder="Cerca un luogo..." autocomplete="off">
-          <kbd>/</kbd>
-        </label>
-
-        <section class="filters" aria-label="Filtra per categoria">
+        <section class="itinerary-section" aria-label="Programma giornaliero">
           <div class="section-heading">
-            <h2>Esplora</h2>
-            <button class="clear-button" id="clear-filters" type="button">Azzera</button>
+            <h2>Programma</h2>
+            <span class="trip-date" id="trip-date" aria-live="polite"></span>
           </div>
-          <div class="filter-list" id="filters"></div>
-        </section>
-
-        <section class="places-section">
-          <div class="section-heading">
-            <h2>Luoghi da non perdere</h2>
-            <span class="place-count" id="place-count" aria-live="polite"></span>
-          </div>
-          <div class="place-list" id="place-list"></div>
-          <p class="empty-state" id="empty-state" hidden>Nessun luogo trovato. Prova a cambiare ricerca o filtri.</p>
+          <div class="day-tabs" id="day-tabs" role="group" aria-label="Scegli il giorno"></div>
+          <ol class="itinerary-list" id="itinerary-list"></ol>
+          <p class="itinerary-disclaimer">Programma indicativo: verifica orari festivi, biglietti e spostamenti prima della visita.</p>
         </section>
 
         <footer class="sidebar-footer">
-          <span>FATTO CON <span aria-label="amore">♥</span> A ROMA</span>
+          <span>PROGRAMMA DI VIAGGIO</span>
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">Dati mappa © OpenStreetMap</a>
         </footer>
       </aside>
 
       <section class="map-panel" aria-label="Mappa interattiva di Roma">
         <div class="map-topbar">
-          <div class="map-location"><span class="location-dot"></span> Roma, Italia</div>
-          <button class="locate-button" id="locate-me" type="button">
-            <span aria-hidden="true">◎</span> <span>Vicino a me</span>
-          </button>
+          <div class="map-location"><span class="location-dot"></span><span id="map-day">Itinerario del giorno</span></div>
+          <a class="route-button" id="google-route" href="#" target="_blank" rel="noreferrer">Apri il percorso ↗</a>
         </div>
-        <div id="map" role="application" aria-label="Mappa dei luoghi da visitare a Roma"></div>
-        <div class="map-note"><span aria-hidden="true">✦</span> La tua prossima storia ti aspetta dietro l'angolo.</div>
+        <div id="map" role="application" aria-label="Mappa dell'itinerario giornaliero a Roma"></div>
+        <div class="map-note"><span aria-hidden="true">✦</span> La linea collega le tappe; apri Google Maps per gli spostamenti.</div>
       </section>
     </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="app.js"></script>
+    <script src="itinerary.js"></script>
   </body>
 </html>
