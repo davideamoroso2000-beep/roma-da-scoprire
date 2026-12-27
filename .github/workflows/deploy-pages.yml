@@ -28,7 +28,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir _site
-          cp index.html app.js styles.css _site/
+          cp index.html itinerary.js itinerary.css _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
