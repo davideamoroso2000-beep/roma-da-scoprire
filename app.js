@@ -6,7 +6,9 @@ const places = [
     icon: "🏛",
     color: "#b87658",
     coordinates: [41.8902, 12.4922],
-    description: "Il simbolo senza tempo di Roma."
+    description: "Il simbolo senza tempo di Roma.",
+    hours: ["08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale"],
+    hoursNote: "L'orario di chiusura varia in base alla stagione; ultimo ingresso un'ora prima."
   },
   {
     id: "fontana-trevi",
@@ -15,7 +17,9 @@ const places = [
     icon: "⛲",
     color: "#568078",
     coordinates: [41.9009, 12.4833],
-    description: "Una meraviglia barocca nel cuore della città."
+    description: "Una meraviglia barocca nel cuore della città.",
+    hours: ["Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore"],
+    hoursNote: "L'accesso alla vasca può essere soggetto a limitazioni temporanee."
   },
   {
     id: "pantheon",
@@ -24,7 +28,9 @@ const places = [
     icon: "🏛",
     color: "#b87658",
     coordinates: [41.8986, 12.4769],
-    description: "Duemila anni di storia sotto una cupola perfetta."
+    description: "Duemila anni di storia sotto una cupola perfetta.",
+    hours: ["09:00 – 19:00", "09:00 – 19:00", "09:00 – 19:00", "09:00 – 19:00", "09:00 – 19:00", "09:00 – 19:00", "09:00 – 19:00"],
+    hoursNote: "Ultimo ingresso alle 18:30; orari soggetti a variazioni per celebrazioni e festività."
   },
   {
     id: "piazza-navona",
@@ -33,7 +39,9 @@ const places = [
     icon: "✦",
     color: "#b78c52",
     coordinates: [41.8992, 12.4731],
-    description: "Barocco, artisti di strada e la Fontana dei Quattro Fiumi."
+    description: "Barocco, artisti di strada e la Fontana dei Quattro Fiumi.",
+    hours: ["Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore"],
+    hoursNote: "Piazza pubblica; eventuali eventi possono modificare temporaneamente l'accesso."
   },
   {
     id: "piazza-spagna",
@@ -42,7 +50,9 @@ const places = [
     icon: "✦",
     color: "#b78c52",
     coordinates: [41.9059, 12.4823],
-    description: "La scalinata più amata della città."
+    description: "La scalinata più amata della città.",
+    hours: ["Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore"],
+    hoursNote: "Piazza e scalinata pubbliche; possono esserci limitazioni temporanee."
   },
   {
     id: "vaticani",
@@ -51,7 +61,9 @@ const places = [
     icon: "🎨",
     color: "#78779a",
     coordinates: [41.9065, 12.4536],
-    description: "Un viaggio tra capolavori, fino alla Cappella Sistina."
+    description: "Un viaggio tra capolavori, fino alla Cappella Sistina.",
+    hours: ["08:00 – 20:00", "08:00 – 20:00", "08:00 – 20:00", "08:00 – 20:00", "08:00 – 20:00", "08:00 – 20:00", "Chiuso*"],
+    hoursNote: "*Aperto l'ultima domenica del mese, 09:00–14:00, salvo festività. Ultimo ingresso ordinario alle 18:00."
   },
   {
     id: "villa-borghese",
@@ -60,7 +72,9 @@ const places = [
     icon: "🌿",
     color: "#6f8b61",
     coordinates: [41.9142, 12.4922],
-    description: "Un'oasi verde con giardini, arte e scorci panoramici."
+    description: "Un'oasi verde con giardini, arte e scorci panoramici.",
+    hours: ["07:00 – tramonto", "07:00 – tramonto", "07:00 – tramonto", "07:00 – tramonto", "07:00 – tramonto", "07:00 – tramonto", "07:00 – tramonto"],
+    hoursNote: "Orario indicativo del parco; musei e attrazioni all'interno hanno orari propri."
   },
   {
     id: "trastevere",
@@ -69,7 +83,9 @@ const places = [
     icon: "☕",
     color: "#ae795f",
     coordinates: [41.8897, 12.4691],
-    description: "Vicoli pieni di vita, botteghe e sapori romani."
+    description: "Vicoli pieni di vita, botteghe e sapori romani.",
+    hours: ["Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore", "Accessibile 24 ore"],
+    hoursNote: "Quartiere pubblico; negozi, ristoranti e monumenti seguono orari propri."
   },
   {
     id: "foro-romano",
@@ -78,10 +94,13 @@ const places = [
     icon: "🏛",
     color: "#b87658",
     coordinates: [41.8925, 12.4853],
-    description: "Il centro pulsante dell'antica Roma."
+    description: "Il centro pulsante dell'antica Roma.",
+    hours: ["08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale", "08:30 – chiusura stagionale"],
+    hoursNote: "L'orario di chiusura varia in base alla stagione; ultimo ingresso un'ora prima."
   }
 ];
 
+const weekdays = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
 const categories = [
   { name: "Tutti", color: "#526653" },
   { name: "Monumenti", color: "#b87658" },
@@ -111,7 +130,21 @@ function createMarker(place) {
     popupAnchor: [0, -30]
   });
   const marker = L.marker(place.coordinates, { icon, title: place.name })
-    .bindPopup(`<div class="popup-title">${place.name}</div><div class="popup-category">${place.description}</div>`);
+    .bindPopup(`
+      <div class="popup-title">${place.name}</div>
+      <div class="popup-category">${place.description}</div>
+      <section class="popup-hours" aria-label="Orari settimanali">
+        <h3 class="hours-heading">Orari di apertura</h3>
+        <div class="hours-list">
+          ${weekdays.map((day, index) => `
+            <div class="hours-row">
+              <span>${day}</span>
+              <strong>${place.hours[index]}</strong>
+            </div>`).join("")}
+        </div>
+        <p class="hours-note">${place.hoursNote}</p>
+      </section>
+    `, { maxWidth: 320 });
   marker.on("click", () => selectPlace(place, false));
   return marker;
 }

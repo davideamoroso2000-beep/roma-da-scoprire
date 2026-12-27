@@ -278,6 +278,13 @@ h1 {
 .leaflet-popup-content { margin: 13px 16px; font-family: var(--sans); }
 .popup-title { margin-bottom: 4px; font-family: var(--serif); font-size: 16px; font-weight: 600; }
 .popup-category { color: #80847b; font-size: 11px; }
+.popup-hours { margin-top: 12px; padding-top: 10px; border-top: 1px solid #eceae3; }
+.hours-heading { margin: 0 0 7px; color: var(--olive-dark); font-size: 11px; font-weight: 700; }
+.hours-list { display: grid; gap: 4px; }
+.hours-row { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; }
+.hours-row span { color: #777a72; }
+.hours-row strong { color: #414b40; font-weight: 600; text-align: right; }
+.hours-note { margin: 9px 0 0; color: #85877f; font-size: 9px; line-height: 1.45; }
 .leaflet-control-attribution { font-size: 9px !important; }
 .visually-hidden {
   position: absolute;
